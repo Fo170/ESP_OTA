@@ -433,6 +433,16 @@ private:
       const uint32_t gen = ++o->_gen;
       req->onDisconnect([gen]() { _deconnexion(gen); });
 
+      // A8 (ESP8266) — `Update.write()` s'exécute dans la tâche TCP (lwIP).
+      // Tant que `_async` est faux, `UpdaterClass::_writeBuffer()` appelle
+      // `yield()` à chaque écriture de buffer : un `yield()` DEPUIS lwIP est une
+      // réentrance qui corrompt la pile réseau (débit effondré puis RST ~14 s).
+      // `runAsync(true)` désactive ce `yield()` — correctif validé par
+      // ElegantOTA, qui pose `runAsync(true)` avant `begin()`.
+#if defined(ESP8266)
+      Update.runAsync(true);
+#endif
+
       bool commence = false;
 #if defined(ESP32)
       if (o->_tailleInconnue) {
