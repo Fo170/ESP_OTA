@@ -4,7 +4,7 @@ Mise à jour du firmware par HTTP **en une seule étape**, pour les serveurs web
 **synchrones** (`WebServer` / `ESP8266WebServer`) **et asynchrones**
 (`AsyncWebServer`) ESP8266 et ESP32. Remplace ElegantOTA.
 
-- **Version** : 1.1.0
+- **Version** : 1.1.7
 - **Plateformes** : `espressif8266`, `espressif32`
 - **Header-only**
 - **Dépendances** : aucune pour le synchrone (uniquement `Update.h` du cœur
@@ -221,7 +221,7 @@ API**. Les tableaux ci-dessous valent pour les deux.
 | `ESP_OTA_DELAI_REBOOT_MS` | `1500` | délai avant redémarrage |
 | `ESP_OTA_DELAI_MORT_MS` | `30000` | silence toléré entre deux morceaux |
 | `ESP_OTA_SURV_ESCALADE_MS` | `10000` | délai après la coupure de socket avant `ESP.restart()` (F7) |
-| `ESP_OTA_VERSION` | `"1.1.4"` | version de la librairie |
+| `ESP_OTA_VERSION` | `"1.1.7"` | version de la librairie |
 
 ---
 

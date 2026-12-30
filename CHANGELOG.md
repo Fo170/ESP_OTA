@@ -5,6 +5,47 @@ Format : [SemVer](https://semver.org/lang/fr/). Chaque entrée dit **quoi**,
 
 ---
 
+## [1.1.7] — 30/12/2026
+
+### Corrigé
+
+- **🟠 La macro de version était restée `"1.1.4"`.** Le passage à 1.1.6 avait
+  bumpé `library.json` et `library.properties` mais **oublié** le
+  `#define __ESP_OTA_H_VERSION__ "1.1.4"` de `src/ESP_OTA.h` (ainsi que les
+  mentions de version dans `README.md` et `AGENTS.md`). Résultat : un firmware
+  compilé avec le tag v1.1.6 annonçait `ota: 1.1.4` dans `/api/etat` et
+  `serverInfo` — une valeur fausse qui brouillait le diagnostic de déploiement
+  (constaté sur l'ESP32 Ordonnanceur le 30/12/2026).
+
+  → `__ESP_OTA_H_VERSION__` passe à `"1.1.7"`, alignée sur `library.json` /
+    `library.properties` / `README.md` / `AGENTS.md`.
+
+### Vérifié
+
+- `grep __ESP_OTA_H_VERSION__ src/ESP_OTA.h` → `"1.1.7"` ; cohérent avec
+  `library.json` (`"version": "1.1.7"`).
+- Aucun changement de code : la carte déjà flashée en 1.1.6 reste
+  fonctionnellement identique (seule la chaîne de version affichée change).
+
+---
+
+## [1.1.6] — 28/11/2026
+
+### Corrigé
+
+- **🟠 Reentrance `yield()` dans la tâche TCP (ESP8266 asynchrone).**
+  L'adaptateur `AsyncWebServer` appelait `runAsync()` sans en protéger la
+  réentrance : sous charge, `yield()` pouvait se ré-entrer depuis la tâche TCP
+  et corrompre l'état de l'upload. → `runAsync(true)` sur ESP8266.
+
+  ⚠️ Aucun tag `v1.1.5` n'a été publié : la numérotation saute de 1.1.4 à 1.1.6.
+
+### Vérifié
+
+- Compilation ESP8266 (d1_mini) et ESP32 (esp32dev) : SUCCESS.
+
+---
+
 ## [1.1.4] — 26/11/2026
 
 ### Corrigé

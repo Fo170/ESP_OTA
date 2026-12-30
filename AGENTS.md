@@ -2,7 +2,7 @@
 
 Librairie header-only de mise à jour OTA par HTTP, pour serveur web
 **synchrone** (`WebServer` / `ESP8266WebServer`) et **asynchrone**
-(`AsyncWebServer`) ESP8266 / ESP32. Version 1.1.0.
+(`AsyncWebServer`) ESP8266 / ESP32. Version 1.1.7.
 
 ---
 
